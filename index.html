@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Aafi - A Note of Gratitude</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- BASE & VARIABLES (Emerald & Gold Theme) --- */
+        :root {
+            --bg-dark: #0d120f;
+            --paper-light: #faf9f5; 
+            --paper-dark: #e6e3d8;
+            --ink-color: #1a241e;
+            --gold-accent: #e5c07b; /* Warm Sunrise Gold */
+            --leather: #0b2416; /* Deep Rich Emerald Green */
+            --tape: rgba(255, 255, 255, 0.4);
+            --font-serif: 'Playfair Display', serif;
+            --font-hand: 'Caveat', cursive;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Cinematic Golden Sunset/Dawn Background */
+            background-image: url('https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: var(--paper-light);
+            font-family: var(--font-serif);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            perspective: 1500px;
+        }
+
+        /* Dark overlay for cinematic focus */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(13, 18, 15, 0.5); 
+            z-index: -1;
+        }
+
+        /* --- THE ENTRY GATE --- */
+        #entry-gate {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(20,30,22,0.85) 0%, rgba(8,12,9,0.95) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 2s ease, visibility 2s ease;
+            backdrop-filter: blur(6px);
+        }
+
+        .elegant-title {
+            font-size: 4.5rem;
+            font-weight: 400;
+            letter-spacing: 4px;
+            color: #fcebc4;
+            text-shadow: 0 0 30px rgba(229, 192, 123, 0.6);
+            opacity: 0;
+            animation: fadeIn 3s ease forwards 0.5s;
+        }
+
+        .subtitle {
+            font-family: var(--font-hand);
+            font-size: 2rem;
+            color: #d1c5a9;
+            margin-top: 10px;
+            opacity: 0;
+            animation: fadeIn 3s ease forwards 1.5s;
+        }
+
+        #unlock-btn {
+            margin-top: 40px;
+            padding: 12px 35px;
+            background: transparent;
+            border: 1px solid #e5c07b;
+            color: #e5c07b;
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border-radius: 30px;
+            opacity: 0;
+            animation: fadeIn 3s ease forwards 2.5s;
+            transition: all 0.4s ease;
+        }
+
+        #unlock-btn:hover {
+            background: rgba(229, 192, 123, 0.2);
+            box-shadow: 0 0 25px rgba(229, 192, 123, 0.5);
+        }
+
+        .hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* --- DIARY LAYOUT & 3D PHYSICS --- */
+        #diary-wrapper {
+            width: 90vw;
+            max-width: 500px;
+            height: 75vh;
+            max-height: 700px;
+            position: relative;
+            transition: opacity 2s ease;
+            box-shadow: 15px 20px 50px rgba(0,0,0,0.7);
+        }
+
+        /* Book page stack edges */
+        #diary-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 2%; right: -8px;
+            width: 8px; height: 96%;
+            background: repeating-linear-gradient(to bottom, #e6e3d8 0px, #faf9f5 2px);
+            border-radius: 0 5px 5px 0;
+            z-index: -1;
+            box-shadow: inset 2px 0 5px rgba(0,0,0,0.2);
+        }
+
+        .diary {
+            width: 100%; height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .page {
+            position: absolute;
+            top: 0; right: 0;
+            width: 100%; height: 100%;
+            transform-origin: left center;
+            transition: transform 1.5s cubic-bezier(0.645, 0.045, 0.355, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .page.flipped {
+            transform: rotateY(-180deg);
+        }
+
+        .diary .page:nth-child(1) { z-index: 6; }
+        .diary .page:nth-child(2) { z-index: 5; }
+        .diary .page:nth-child(3) { z-index: 4; }
+        .diary .page:nth-child(4) { z-index: 3; }
+        .diary .page:nth-child(5) { z-index: 2; }
+        .diary .page:nth-child(6) { z-index: 1; }
+
+        /* --- TEXTURES & AESTHETICS --- */
+        .leather-texture {
+            width: 100%; height: 100%;
+            background: linear-gradient(to right, #06140c, var(--leather), #06140c);
+            border-radius: 5px 15px 15px 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 0 35px rgba(0,0,0,0.9);
+            position: absolute;
+            backface-visibility: hidden;
+        }
+
+        .gold-emboss {
+            color: var(--gold-accent);
+            font-size: 3rem;
+            text-shadow: -1px -1px 0 rgba(255,255,255,0.2), 2px 2px 5px rgba(0,0,0,0.9);
+            border-bottom: 2px solid var(--gold-accent);
+            padding-bottom: 10px;
+            z-index: 2;
+        }
+
+        .paper-texture {
+            width: 100%; height: 100%;
+            background: var(--paper-light);
+            background-image: 
+                linear-gradient(90deg, rgba(0,0,0,0.08) 0%, transparent 6%),
+                radial-gradient(circle at 50% 50%, transparent 80%, rgba(229, 192, 123, 0.1) 100%);
+            border-radius: 3px 10px 10px 3px;
+            padding: 35px 25px;
+            color: var(--ink-color);
+            position: absolute;
+            backface-visibility: hidden;
+            overflow: hidden;
+            box-shadow: inset -3px 0 8px rgba(0,0,0,0.05);
+        }
+
+        .page.flipped .paper-texture {
+            background: var(--paper-dark);
+            box-shadow: inset 5px 0 10px rgba(0,0,0,0.05);
+        }
+
+        /* --- TYPOGRAPHY --- */
+        .elegant-heading {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #142e1d;
+        }
+
+        .handwritten {
+            font-family: var(--font-hand);
+            font-size: 1.6rem;
+            line-height: 1.5;
+            opacity: 0.95;
+        }
+
+        .highlight-text {
+            font-size: 1.9rem;
+            color: #234f31;
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            border-top: 1px solid rgba(229, 192, 123, 0.5);
+            border-bottom: 1px solid rgba(229, 192, 123, 0.5);
+        }
+
+        .text-center-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .date {
+            font-size: 1.1rem;
+            color: #637367;
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .mt-2 { margin-top: 20px; }
+
+        /* --- CINEMATIC ENDING --- */
+        .ending-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(to bottom, var(--paper-light), #e8e0cc);
+        }
+
+        .glowing-center h3 {
+            text-shadow: 0 0 20px rgba(229, 192, 123, 0.5);
+            font-size: 2.8rem;
+        }
+
+        /* --- ANIMATIONS & SUNLIGHT DUST PARTICLES --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .sun-dust {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%; 
+            box-shadow: 0 0 10px 2px rgba(255, 230, 153, 0.6);
+            opacity: 0.6;
+            animation: drift linear infinite, glow pulse infinite alternate;
+        }
+
+        @keyframes drift {
+            0% { transform: translateY(100vh) translateX(-20px); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) translateX(30px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Elements -->
+    <audio id="bg-music" loop>
+        <source src="YOUR_AMBIENT_MUSIC.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="page-turn">
+        <source src="YOUR_PAGE_FLIP_SOUND.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating Sun Dust Particles -->
+    <div id="particles"></div>
+
+    <!-- The Entry Gate -->
+    <div id="entry-gate">
+        <h1 class="elegant-title">Aafi ✨</h1>
+        <p class="subtitle">A note of gratitude...</p>
+        <button id="unlock-btn">Open The Message</button>
+    </div>
+
+    <!-- Main Diary Container -->
+    <div id="diary-wrapper" class="hidden">
+        <div class="diary">
+            
+            <!-- Cover Page -->
+            <div class="page cover front-cover" onclick="flipPage(this)">
+                <div class="leather-texture">
+                    <h2 class="gold-emboss">For Aafi 🌿</h2>
+                </div>
+            </div>
+
+            <!-- Page 1: Introduction Letter -->
+            <div class="page right-page" onclick="flipPage(this)">
+                <div class="paper-texture">
+                    <p class="handwritten date">The Beginning, 2026</p>
+                    <h3 class="elegant-heading">Dear Aafi, 🤝</h3>
+                    <p class="handwritten body-text">
+                        There are moments in life that change everything, and usually, they start with someone simply saying, "I believe in you." 
+                    </p>
+                    <p class="handwritten body-text mt-2">
+                        When others might have hesitated, you didn't. You chose me as a friend, and you gave me a chance to show what I can really do. 🌟
+                    </p>
+                </div>
+            </div>
+
+            <!-- Page 2: Proving Myself -->
+            <div class="page right-page" onclick="flipPage(this)">
+                <div class="paper-texture text-center-page">
+                    <h3 class="elegant-heading">The Opportunity 🦅</h3>
+                    <p class="handwritten highlight-text">
+                        "Trust is the greatest gift someone can give you, and the only right response is to exceed their expectations." 💡
+                    </p>
+                    <p class="handwritten body-text mt-2">
+                        You gave me the space to prove myself. Every bit of effort I put in is a "thank you" for that trust. I promise to keep growing, to keep pushing forward, and to always deliver my absolute best. 📈🔥
+                    </p>
+                </div>
+            </div>
+
+            <!-- Page 3: The Friendship Bond -->
+            <div class="page right-page" onclick="flipPage(this)">
+                <div class="paper-texture">
+                    <h3 class="elegant-heading">Beyond Everything 💚</h3>
+                    <p class="handwritten body-text">
+                        But beyond the opportunities and the work, it's your friendship that means the most to me. You are someone I deeply respect and value. 
+                    </p>
+                    <p class="handwritten body-text mt-2">
+                        Thank you for your patience, your support, and your genuine heart. I am honored to walk this path with you, Aafi. 🥂✨
+                    </p>
+                </div>
+            </div>
+
+            <!-- Page 4: The Cinematic Ending -->
+            <div class="page right-page" onclick="flipPage(this)">
+                <div class="paper-texture ending-page">
+                    <div class="glowing-center">
+                        <h3 class="elegant-heading">Here's to the future. 🌅</h3>
+                        <p class="handwritten subtitle">With deep appreciation. 🤝</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back Cover -->
+            <div class="page cover back-cover">
+                <div class="leather-texture"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- Elements ---
+        const unlockBtn = document.getElementById('unlock-btn');
+        const entryGate = document.getElementById('entry-gate');
+        const diaryWrapper = document.getElementById('diary-wrapper');
+        const bgMusic = document.getElementById('bg-music');
+        const pageTurnSound = document.getElementById('page-turn');
+
+        // --- Entry Gate & Audio Unlock ---
+        unlockBtn.addEventListener('click', () => {
+            entryGate.style.opacity = '0';
+            
+            bgMusic.volume = 0.3; 
+            bgMusic.play().catch(error => console.log("Audio play prevented by browser"));
+
+            setTimeout(() => {
+                entryGate.style.display = 'none';
+                diaryWrapper.classList.remove('hidden');
+                diaryWrapper.style.opacity = '1';
+            }, 2000); 
+        });
+
+        // --- Page Flipping Logic ---
+        function flipPage(pageElement) {
+            pageTurnSound.currentTime = 0; 
+            pageTurnSound.volume = 0.6;
+            pageTurnSound.play().catch(e => console.log("Audio not allowed yet"));
+
+            pageElement.classList.toggle('flipped');
+
+            const allPages = document.querySelectorAll('.page');
+            
+            if (pageElement.classList.contains('flipped')) {
+                setTimeout(() => {
+                    pageElement.style.zIndex = 0; 
+                }, 500); 
+            } else {
+                let index = Array.from(allPages).indexOf(pageElement);
+                setTimeout(() => {
+                    pageElement.style.zIndex = allPages.length - index;
+                }, 500);
+            }
+        }
+
+        // --- Cinematic Sun Dust Particles ---
+        function createSunDust() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 40; 
+
+            for (let i = 0; i < particleCount; i++) {
+                let dust = document.createElement('div');
+                dust.classList.add('sun-dust');
+                
+                let size = Math.random() * 5 + 2; 
+                let posX = Math.random() * 100; 
+                let delay = Math.random() * 10; 
+                let driftDuration = Math.random() * 20 + 15; 
+                
+                dust.style.width = `${size}px`;
+                dust.style.height = `${size}px`;
+                dust.style.left = `${posX}vw`;
+                dust.style.animationDelay = `${delay}s`;
+                dust.style.animationDuration = `${driftDuration}s`;
+                
+                let colorRandom = Math.random();
+                if(colorRandom > 0.6) {
+                    dust.style.background = '#ffeb99'; 
+                } else {
+                    dust.style.background = '#ffffff'; 
+                }
+
+                particlesContainer.appendChild(dust);
+            }
+        }
+
+        createSunDust();
+    </script>
+</body>
+</html>
